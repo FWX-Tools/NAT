@@ -1383,11 +1383,12 @@ bot.onText(/^\/upload$/, async msg => {
 
 async function fetchProjects(token) {
     const headers = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
-    const wsQuery = `query { me { workspaces { edges { node { id } } } } }`;
+    const wsQuery = `query { me { workspaces { id name } } }`;
     const wsRes = await axios.post(RAILWAY_API_URL, { query: wsQuery }, { headers });
-    const workspaceId = wsRes.data?.data?.me?.workspaces?.edges?.[0]?.node?.id;
+    const workspaces = wsRes.data?.data?.me?.workspaces || [];
+    const workspaceId = workspaces[0]?.id;
     if (!workspaceId) throw new Error("Tidak ditemukan workspace untuk token ini.");
-
+   
     const projQuery = `query { workspace(id: "${workspaceId}") { projects { edges { node { id name } } } } }`;
     const projRes = await axios.post(RAILWAY_API_URL, { query: projQuery }, { headers });
     const projects = projRes.data?.data?.workspace?.projects?.edges?.map(e => e.node) || [];
@@ -1944,9 +1945,22 @@ bot.on("message", async msg => {
                 await bot.editMessageText(deployCard(2, 6, `Halo ${userMention}, menyesuaikan akses workspace...`), { chat_id: chatId, message_id: loadMsg.message_id, parse_mode: 'HTML' });
                 let workspaceId = null;
                 try {
-                    const wsData = await fetchAPI(`query { me { workspaces { edges { node { id } } } } }`);
-                    if (wsData && wsData.me && wsData.me.workspaces.edges.length > 0) workspaceId = wsData.me.workspaces.edges[0].node.id;
-                } catch(e) {}
+                    const wsData = await fetchAPI(`query { me { workspaces { id name } } }`);
+                    const workspaces = wsData?.me?.workspaces || [];
+                    if (workspaces.length > 0) {
+                        workspaceId = workspaces[0].id;
+                    }
+                } catch(e) {
+                    console.error("[WS] fetch error:", e.message);
+                }
+
+                if (!workspaceId) {
+                    throw new Error(
+                        "Token Railway kamu tidak punya workspace. " +
+                        "Buat workspace dulu di https://railway.app/dashboard, " +
+                        "atau pastikan token punya akses ke workspace."
+                    );
+                }
 
                 await bot.editMessageText(deployCard(3, 6, `Halo ${userMention}, membuat project &amp; lingkungan baru...`), { chat_id: chatId, message_id: loadMsg.message_id, parse_mode: 'HTML' });
                 let projQuery = workspaceId
@@ -1958,7 +1972,7 @@ bot.on("message", async msg => {
                 await delay(1000);
 
                 await bot.editMessageText(deployCard(4, 6, `Halo ${userMention}, menarik template server Ubuntu + Claude...`), { chat_id: chatId, message_id: loadMsg.message_id, parse_mode: 'HTML' });
-                const svcQuery = `mutation { serviceCreate(input: { projectId: "${projectId}", name: "${vpsName}", source: { repo: "lekzo/lekzo-vps-24.04" } }) { id } }`;
+                const svcQuery = `mutation { serviceCreate(input: { projectId: "${projectId}", name: "${vpsName}", source: { repo: "parham7991/railway-ubuntu-ssh-claude" } }) { id } }`;
                 const data2 = await fetchAPI(svcQuery);
                 const serviceId = data2.serviceCreate.id;
                 await delay(1000);

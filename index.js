@@ -219,8 +219,8 @@ const reqOptions = {
 };
 
 const DIVIDER = "───────────◆───────────";
-const BRAND = "+ 𝕷𝖂𝕾𝖃𝕮𝖁 +";
-const TAGLINE = "𝘝𝘗𝘚 𝙎𝙮𝙨𝙩𝙚𝙢";
+const BRAND = "𝗣𝗮𝗿𝗮𝗱𝗼𝘅";
+const TAGLINE = "𝗩𝗣𝗦 𝗡𝗔𝗧";
 
 function smallCaps(text) {
     const map = { a:"ᴀ", b:"ʙ", c:"ᴄ", d:"ᴅ", e:"ᴇ", f:"ꜰ", g:"ɢ", h:"ʜ", i:"ɪ", j:"ᴊ", k:"ᴋ", l:"ʟ", m:"ᴍ", n:"ɴ", o:"ᴏ", p:"ᴘ", q:"q", r:"ʀ", s:"ꜱ", t:"ᴛ", u:"ᴜ", v:"ᴠ", w:"ᴡ", x:"x", y:"ʏ", z:"ᴢ" };
@@ -608,7 +608,7 @@ bot.onText(/^\/mytoken(?:@[a-zA-Z0-9_]+)?(?:\s+(.+))?$/i, async (msg, match) => 
         const alias = setUserOwnToken(userId, tokenArg);
         try { await bot.deleteMessage(chatId, msg.message_id); } catch (e) {}
         return withBootFlair(chatId, [
-            "$ iwaw-cli token --save",
+            "$ paradox-cli token --save",
             "encrypting & binding to user_id...",
             "→ saved"
         ], () => bot.sendMessage(chatId, cardOk("Token Tersimpan", `Halo ${userMention}, token Railway kamu berhasil disimpan/diganti.`, `Alias: <code>${escapeHtml(alias)}</code>\nSekarang kembali ke grup dan ketik /createvps.`), { parse_mode: "HTML" }));
@@ -619,7 +619,7 @@ bot.onText(/^\/mytoken(?:@[a-zA-Z0-9_]+)?(?:\s+(.+))?$/i, async (msg, match) => 
         ? `Status: <b>sudah ada token</b>\nPreview: <code>${escapeHtml(existing.substring(0, 8))}…</code>\n\nUntuk <b>ganti</b> token, kirim token baru di DM:\n/mytoken TOKEN_BARU`
         : `Status: <b>belum ada token</b>\n\nKirim di DM bot:\n/mytoken TOKEN_RAILWAY_KAMU`;
 
-    const bootLines = ["$ iwaw-cli token --status", "checking bound token...", "→ done"];
+    const bootLines = ["$ paradox-cli token --status", "checking bound token...", "→ done"];
 
     if (isPrivate) {
         createInputSession(chatId, { step: "mytoken_wait", action: "mytoken", initiator: userId });
@@ -644,7 +644,7 @@ bot.onText(/^\/whoami(?:@[a-zA-Z0-9_]+)?$/i, async msg => {
 
 bot.onText(/^\/ping(?:@[a-zA-Z0-9_]+)?$/i, async msg => {
     const t0 = Date.now();
-    const sent = await bot.sendMessage(msg.chat.id, `<pre>$ ping iwaw-core\nwaiting for reply...</pre>`, { parse_mode: "HTML" });
+    const sent = await bot.sendMessage(msg.chat.id, `<pre>$ ping paradox-core\nwaiting for reply...</pre>`, { parse_mode: "HTML" });
     const ms = Date.now() - t0;
     try {
         await bot.editMessageText(card("🏓  Pong!", `Latency respons bot : <code>${ms}ms</code>`), { chat_id: msg.chat.id, message_id: sent.message_id, parse_mode: "HTML" });
@@ -665,7 +665,7 @@ bot.onText(/^\/stats$/, async msg => {
 🟢 Sesi VPS aktif    : <code>${readySessions.size}</code>
 ⏱️ Bot berjalan      : <code>${d}h ${h}j ${m}m</code>`;
     await withBootFlair(msg.chat.id, [
-        "$ iwaw-cli stats --collect",
+        "$ paradox-cli stats --collect",
         "reading in-memory state...",
         "→ done"
     ], () => bot.sendMessage(msg.chat.id, card("📊  Statistik Bot", body), { parse_mode: "HTML" }));
@@ -964,7 +964,7 @@ const BUILD_LOG_POOL = {
         "Step 8/9 : pushing layer sha256:" + randomHex(12),
         "Step 9/9 : Successfully built " + randomHex(12),
         "Compressing image layers (9/9)...",
-        "Tagging image as iwaw/vps:" + randomHex(6),
+        "Tagging image as paradox/vps:" + randomHex(6),
         "Pushing to internal registry... 100%"
     ],
     DEPLOYING: [
@@ -974,7 +974,7 @@ const BUILD_LOG_POOL = {
         "readiness probe: passed (3/3)",
         "Container status: running",
         "Attaching overlay network eth0",
-        "Mounting volume /var/lib/iwaw...",
+        "Mounting volume /var/lib/paradox...",
         "Applying cgroup limits (cpu, mem)...",
         "Registering service with proxy mesh...",
         "Healthcheck interval set to 10s"
@@ -1215,7 +1215,7 @@ bot.onText(/^\/createvps(?:@[a-zA-Z0-9_]+)?$/i, async msg => {
     });
 
     await withBootFlair(chatId, [
-        "$ iwaw-cli init --session " + userId,
+        "$ paradox-cli init --session " + userId,
         "allocating session slot...",
         "→ ready for token input"
     ], () => bot.sendMessage(chatId, card(
@@ -1274,7 +1274,7 @@ bot.onText(/^\/start/, async msg => {
 ▸ /whoami — cek ID Telegram kamu
 ▸ /ping — cek bot masih hidup`;
         return withBootFlair(msg.chat.id, [
-            "$ iwaw menu --user " + msg.from.id,
+            "$ paradox menu --user " + msg.from.id,
             "loading permissions...",
             "→ ready"
         ], () => sendCardPhoto(msg.chat.id, card(
@@ -1325,7 +1325,7 @@ bot.onText(/^\/start/, async msg => {
     const panelBody = panelSections.map(s => `<b>${s.h}</b>\n` + s.items.map(i => "▸ " + i).join("\n")).join("\n\n");
 
     await withBootFlair(msg.chat.id, [
-        "$ iwaw-cli auth --owner " + msg.from.id,
+        "$ paradox-cli auth --owner " + msg.from.id,
         "verifying credentials...",
         "privilege: ROOT (full access)",
         "→ access granted"
@@ -1340,7 +1340,7 @@ bot.onText(/^\/login$/, async msg => {
     if (!isOwner(msg)) return;
     createInputSession(msg.chat.id, { step: "domain", action: "login" });
     await withBootFlair(msg.chat.id, [
-        "$ iwaw-cli init --session login",
+        "$ paradox-cli init --session login",
         "allocating session slot...",
         "→ ready"
     ], () => bot.sendMessage(msg.chat.id, card("🌐  Login VPS  ·  1/2", `Halo ${mention(msg.from)}, kirim domain / hostname SSH VPS tujuan.`, "Bisa format langsung: host:port"), { parse_mode: "HTML", reply_markup: cancelKeyboard }));
@@ -1388,7 +1388,7 @@ bot.onText(/^\/fix$/, async msg => {
 
     createInputSession(msg.chat.id, { step: "domain", action: "fix", initiator: userId, originIsPrivate: isPrivate });
     await withBootFlair(msg.chat.id, [
-        "$ iwaw-cli init --session fix",
+        "$ paradox-cli init --session fix",
         "allocating session slot...",
         "→ ready"
     ], () => bot.sendMessage(msg.chat.id, card("🔧  Cek VPS  ·  1/2", `Halo ${userMention}, kirim domain / hostname SSH VPS.`, "Bisa format langsung: host:port"), { parse_mode: "HTML", reply_markup: cancelKeyboard }));

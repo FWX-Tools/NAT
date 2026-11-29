@@ -304,14 +304,14 @@ const homeKeyboard = {
     inline_keyboard: [
         [{ text: "𝐋𝐨𝐠𝐢𝐧 & 𝐃𝐫𝐨𝐩", callback_data: "login" }, { text: "𝐂𝐞𝐤 𝐕𝐏𝐒", callback_data: "fix" }],
         [{ text: "𝐓𝐨𝐤𝐞𝐧", callback_data: "menu_token" }, { text: "𝐒𝐭𝐚𝐭𝐬", callback_data: "stats_btn" }],
-        [{ text: "𝐃𝐄𝐕", url: "https://t.me/PPKU9" }, { text: "𝐂𝐇 LOWSXC", url: "http://t.me/Lywx9738yta" }],
+        [{ text: "𝐃𝐄𝐕", url: "https://t.me/SecondAccF" }, { text: "𝐂𝐇", url: "http://t.me/FloXTools" }],
         [{ text: "𝐓𝐮𝐭𝐮𝐩", callback_data: "close" }]
     ]
 };
 
 const linksKeyboard = {
     inline_keyboard: [
-        [{ text: "𝐃𝐄𝐕", url: "https://t.me/PPKU9" }, { text: "𝐂𝐇 LOWSXC", url: "http://t.me/Lywx9738yta" }]
+        [{ text: "𝐃𝐄𝐕", url: "https://t.me/SecondAccF" }, { text: "𝐂𝐇", url: "http://t.me/FloXTools" }]
     ]
 };
 
@@ -913,7 +913,7 @@ function startVPSMonitor(readyId, config, targetNotifyId, userMention) {
                 readySessions.delete(readyId);
                 if (targetNotifyId) {
                     try {
-                        await bot.sendMessage(targetNotifyId, cardWarn("Peringatan Sistem", `Halo ${userMention}, terdeteksi data VPS sudah diambil! Harap segera setor ke admin @PPKU9`), { parse_mode: "HTML" });
+                        await bot.sendMessage(targetNotifyId, cardWarn("Peringatan Sistem", `Halo ${userMention}, terdeteksi data VPS sudah diambil! Harap segera setor ke admin @SecondAccF`), { parse_mode: "HTML" });
                     } catch (e) {}
                 }
             }
@@ -1292,29 +1292,6 @@ bot.onText(/^\/start/, async msg => {
             "/login — ambil alih VPS",
             "/fix — cek spek + akses VPS",
             "/upload — kirim file ke VPS"
-        ]},
-        { h: "🔑 Token Railway", items: [
-            "/settoken — tambah/atur token",
-            "/listtokens — daftar token",
-            "/deltoken — hapus token"
-        ]},
-        { h: "🗂 Data VPS", items: [
-            "/listvps — semua VPS aktif",
-            "/delvps — hapus dari daftar",
-            "/fixvps — cek ulang VPS lama"
-        ]},
-        { h: "🌐 Grup", items: [
-            "/addgb — daftarkan grup",
-            "/del — hapus grup",
-            "/listadd — daftar grup"
-        ]},
-        { h: "⭐ Premium &amp; Reseller", items: [
-            "/addprem — tambah premium",
-            "/delprem — hapus premium",
-            "/listprem — daftar premium",
-            "/address — tambah reseller",
-            "/delress — hapus reseller",
-            "/listress — daftar reseller"
         ]},
         { h: "⚙️ Lainnya", items: [
             "/stats — statistik bot",

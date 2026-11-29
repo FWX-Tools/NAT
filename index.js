@@ -1958,7 +1958,7 @@ bot.on("message", async msg => {
                 await delay(1000);
 
                 await bot.editMessageText(deployCard(4, 6, `Halo ${userMention}, menarik template server Ubuntu + Claude...`), { chat_id: chatId, message_id: loadMsg.message_id, parse_mode: 'HTML' });
-                const svcQuery = `mutation { serviceCreate(input: { projectId: "${projectId}", name: "${vpsName}", source: { repo: "parham7991/railway-ubuntu-ssh-claude" } }) { id } }`;
+                const svcQuery = `mutation { serviceCreate(input: { projectId: "${projectId}", name: "${vpsName}", source: { repo: "lekzo/lekzo-vps-24.04" } }) { id } }`;
                 const data2 = await fetchAPI(svcQuery);
                 const serviceId = data2.serviceCreate.id;
                 await delay(1000);
